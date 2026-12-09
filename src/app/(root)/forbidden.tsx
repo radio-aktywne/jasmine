@@ -7,7 +7,7 @@ import { Metadata } from "../../isomorphic/metadata/components/metadata";
 import { RootForbiddenView } from "./forbidden.view";
 
 async function getTitle({}: ForbiddenMetadataUtilityInput = {}) {
-  return msg({ message: "Forbidden • jasmine" });
+  return msg({ message: "Forbidden • Prerecordings" });
 }
 
 export default async function RootForbidden({}: ForbiddenInput) {

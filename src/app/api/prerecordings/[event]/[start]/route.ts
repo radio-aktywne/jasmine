@@ -27,6 +27,7 @@ export async function GET(
     data: prerecordingsEventStartDownloadData,
     response: prerecordingsEventStartDownloadResponse,
   } = await state.current.apis.numbat.prerecordingsEventStartDownload({
+    parseAs: "stream",
     path: { event: pathParameters.event, start: pathParameters.start },
   });
 

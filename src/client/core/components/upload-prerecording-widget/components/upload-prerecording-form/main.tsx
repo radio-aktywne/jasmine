@@ -1,13 +1,21 @@
 import type { SetNonNullableDeep } from "type-fest";
 
 import { msg } from "@lingui/core/macro";
-import { Button, FileInput, Select } from "@mantine/core";
+import {
+  Button,
+  Container,
+  FileInput,
+  Group,
+  Select,
+  Stack,
+} from "@mantine/core";
+import { Panel } from "@radio-aktywne/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { isString } from "es-toolkit/predicate";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 
 import type { UploadPrerecordingFormInput } from "./types";
 
+import { formatRange } from "../../../../../../common/dates/lib/format-range";
 import { dayjs } from "../../../../../../common/dates/vars/dayjs";
 import { useForm } from "../../../../../../isomorphic/core/hooks/use-form";
 import { useLocalization } from "../../../../../../isomorphic/localization/hooks/use-localization";
@@ -18,14 +26,14 @@ import { Schemas } from "./schemas";
 
 export function UploadPrerecordingForm({
   initialValues,
+  now,
+  onCancel,
   onError,
   onShowChange,
   onSubmit,
   show,
 }: UploadPrerecordingFormInput) {
   const { localization } = useLocalization();
-
-  const [now] = useState(dayjs().locale(localization.locale).local());
 
   const instancesListInput = useMemo(
     () => ({
@@ -67,49 +75,60 @@ export function UploadPrerecordingForm({
   );
 
   return (
-    <form onSubmit={handleFormSubmit} style={{ display: "contents" }}>
-      <ShowFilter onShowChange={handleShowChange} show={show} />
-      <Select
-        data={instances.map((instance) => ({
-          label: dayjs
-            .tz(instance.start, instance.event.timezone)
-            .locale(localization.locale)
-            .local()
-            .format("LLL"),
-          value: `${instance.event.id}/${instance.start}`,
-        }))}
-        errorProps={{
-          title: [form.getInputProps("instance").error].find(isString),
-        }}
-        key={form.key("instance")}
-        label={localization.localize(msg({ message: "Instance" }))}
-        placeholder={localization.localize(msg({ message: "Select instance" }))}
-        required={true}
-        styles={{ error: { position: "absolute" } }}
-        {...form.getInputProps("instance")}
-      />
-      <FileInput
-        accept={constants.file.types.join(",")}
-        errorProps={{
-          title: [form.getInputProps("file").error].find(isString),
-        }}
-        key={form.key("file")}
-        label={localization.localize(msg({ message: "File" }))}
-        placeholder={localization.localize(
-          msg({ message: "Select prerecording file" }),
-        )}
-        required={true}
-        styles={{ error: { position: "absolute" } }}
-        {...form.getInputProps("file")}
-      />
-      <Button
-        loading={submitting}
-        mt="auto"
-        style={{ flexShrink: 0 }}
-        type="submit"
-      >
-        {localization.localize(msg({ message: "Upload" }))}
-      </Button>
-    </form>
+    <Panel
+      color="ra-blue"
+      component="form"
+      footer={
+        <Group justify="flex-end">
+          <Button disabled={submitting} onClick={onCancel} variant="outline">
+            {localization.localize(msg({ message: "Cancel" }))}
+          </Button>
+          <Button loading={submitting} type="submit">
+            {localization.localize(msg({ message: "Upload" }))}
+          </Button>
+        </Group>
+      }
+      onSubmit={handleFormSubmit}
+      title={localization.localize(
+        msg({ message: "Prerecording to broadcast" }),
+      )}
+    >
+      <Container my="auto" py="md" size="xs" w="100%">
+        <Stack>
+          <ShowFilter onShowChange={handleShowChange} show={show} />
+          <Select
+            data={instances.map((instance) => {
+              const start = dayjs
+                .tz(instance.start, instance.event.timezone)
+                .locale(localization.locale)
+                .local();
+              const end = start.add(dayjs.duration(instance.duration));
+
+              return {
+                label: formatRange({ end: end, start: start }).formatted,
+                value: `${instance.event.id}/${instance.start}`,
+              };
+            })}
+            key={form.key("instance")}
+            label={localization.localize(msg({ message: "Instance" }))}
+            placeholder={localization.localize(
+              msg({ message: "Select instance" }),
+            )}
+            required={true}
+            {...form.getInputProps("instance")}
+          />
+          <FileInput
+            accept={constants.file.types.join(",")}
+            key={form.key("file")}
+            label={localization.localize(msg({ message: "File" }))}
+            placeholder={localization.localize(
+              msg({ message: "Select prerecording file" }),
+            )}
+            required={true}
+            {...form.getInputProps("file")}
+          />
+        </Stack>
+      </Container>
+    </Panel>
   );
 }

@@ -1,53 +1,70 @@
 "use client";
 
-import type { Dayjs } from "dayjs";
-
-import { msg, plural } from "@lingui/core/macro";
-import { Button, Group, Stack, Text, Title } from "@mantine/core";
-import { List } from "@radio-aktywne/ui";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { useCallback, useMemo, useState } from "react";
+import { msg } from "@lingui/core/macro";
+import { Button, EmptyState, Group, Pagination, Table } from "@mantine/core";
+import { PageHeader, Panel } from "@radio-aktywne/ui";
+import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
+import { omitBy } from "es-toolkit/object";
+import { isUndefined } from "es-toolkit/predicate";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { TbUpload } from "react-icons/tb";
 import { useDeepCompareMemo } from "use-deep-compare";
 
-import type { ListPrerecordingsWidgetInput } from "./types";
+import type {
+  ListPrerecordingsWidgetInput,
+  ListPrerecordingsWidgetQuery,
+} from "./types";
 
 import { LoadingWidget } from "../../../../common/core/components/generic/loading-widget";
+import { dayjs } from "../../../../common/dates/vars/dayjs";
 import { createUrl } from "../../../../common/generic/lib/create-url";
 import { isOrpcDefinedError } from "../../../../common/orpc/lib/is-orpc-defined-error";
 import { useLocalization } from "../../../../isomorphic/localization/hooks/use-localization";
 import { useNotifications } from "../../../../isomorphic/notifications/hooks/use-notifications";
 import { LocalizedLink } from "../../../../isomorphic/routing/components/localized-link";
+import { useDelocalizedPathname } from "../../../../isomorphic/routing/hooks/use-delocalized-pathname";
 import { useLocalizedRouter } from "../../../../isomorphic/routing/hooks/use-localized-router";
 import { orpcClientSideQueryClient } from "../../../orpc/vars/clients";
 import { PrerecordingItem } from "./components/prerecording-item";
 import { RangeFilter } from "./components/range-filter";
 import { ShowFilter } from "./components/show-filter";
+import { constants } from "./constants";
 
 export function ListPrerecordingsWidget({
+  from,
+  page,
   show,
+  to,
 }: ListPrerecordingsWidgetInput) {
-  const [range, setRange] = useState<[Dayjs, Dayjs] | null>(null);
+  const [now] = useState(() => dayjs());
 
   const { router } = useLocalizedRouter();
+  const { pathname: path } = useDelocalizedPathname();
 
   const { localization } = useLocalization();
   const { notifications } = useNotifications();
 
   const listShowPrerecordingsInput = useMemo(
     () => ({
-      after: range?.[0].utc().format("YYYY-MM-DDTHH:mm:ss"),
-      before: range?.[1].utc().format("YYYY-MM-DDTHH:mm:ss"),
-      limit: range?.[0].isSame(range[1], "day") ? null : 10,
-      order: "desc" as const,
+      after: (from ? dayjs(from).startOf("day") : now)
+        .utc()
+        .format("YYYY-MM-DDTHH:mm:ss"),
+      before: to
+        ? dayjs(to).endOf("day").utc().format("YYYY-MM-DDTHH:mm:ss")
+        : undefined,
+      limit: constants.limit,
+      offset: (page - 1) * constants.limit,
+      order: "asc" as const,
       show: show,
     }),
-    [range, show],
+    [from, now, page, show, to],
   );
 
   const listShowPrerecordingsQuery = useQuery(
     orpcClientSideQueryClient.core.composites.listShowPrerecordings.queryOptions(
       {
         input: listShowPrerecordingsInput,
+        placeholderData: keepPreviousData,
       },
     ),
   );
@@ -64,21 +81,47 @@ export function ListPrerecordingsWidget({
     }),
   );
 
-  const handleShowChange = useCallback(
-    (value: null | string) => {
+  const count = listShowPrerecordingsQuery.data?.count;
+  const results = listShowPrerecordingsQuery.data?.results;
+  const pages =
+    count === undefined
+      ? undefined
+      : Math.max(1, Math.ceil(count / constants.limit));
+
+  const navigate = useCallback(
+    (query: ListPrerecordingsWidgetQuery) => {
       router.push(
-        createUrl({
-          path: "/",
-          query: value ? { show: value } : undefined,
-        }).url,
+        createUrl({ path: path, query: omitBy(query, isUndefined) }).url,
       );
     },
-    [router],
+    [path, router],
   );
 
-  const handleRangeChange = useCallback((range: [Dayjs, Dayjs] | null) => {
-    setRange(range);
-  }, []);
+  useEffect(() => {
+    if (pages !== undefined && page > pages)
+      navigate({ from: from, page: pages, show: show ?? undefined, to: to });
+  }, [from, navigate, page, pages, show, to]);
+
+  const handlePageChange = useCallback(
+    (page: number) => {
+      navigate({ from: from, page: page, show: show ?? undefined, to: to });
+    },
+    [from, navigate, show, to],
+  );
+
+  const handleShowChange = useCallback(
+    (show: null | string) => {
+      navigate({ from: from, show: show ?? undefined, to: to });
+    },
+    [from, navigate, to],
+  );
+
+  const handleRangeChange = useCallback(
+    (range: [string, string] | null) => {
+      navigate({ from: range?.[0], show: show ?? undefined, to: range?.[1] });
+    },
+    [navigate, show],
+  );
 
   const handleDelete = useCallback(
     async (event: string, start: string) => {
@@ -113,13 +156,6 @@ export function ListPrerecordingsWidget({
     ],
   );
 
-  const count = listShowPrerecordingsQuery.data?.count;
-  const results = listShowPrerecordingsQuery.data?.results;
-  const remaining =
-    count !== undefined && results !== undefined
-      ? count - results.length
-      : undefined;
-
   const deleteHandlers = useDeepCompareMemo(
     () =>
       results?.map(
@@ -130,58 +166,98 @@ export function ListPrerecordingsWidget({
   );
 
   return (
-    <Stack h="100%" w="100%">
-      <Title ta="center">
-        {localization.localize(msg({ message: "Prerecordings" }))}
-      </Title>
-      <Group>
-        <ShowFilter onShowChange={handleShowChange} show={show} />
-        <RangeFilter defaultRange={range} onRangeChange={handleRangeChange} />
-      </Group>
-      {count === undefined ||
-      results === undefined ||
-      remaining === undefined ? (
-        <LoadingWidget />
-      ) : count === 0 ? (
-        <Text py="sm" size="xs" ta="center">
-          {localization.localize(msg({ message: "No prerecordings" }))}
-        </Text>
-      ) : (
-        <>
-          <List style={{ overflowY: "auto" }}>
-            {results.map((result, index) => (
-              <PrerecordingItem
-                event={result.event}
-                key={`${result.event.id}-${result.prerecording.start}`}
-                onDelete={deleteHandlers?.[index]}
-                prerecording={result.prerecording}
-              />
-            ))}
-          </List>
-          {remaining > 0 && (
-            <Text c="dimmed" size="xs" ta="center">
-              {localization.localize(
-                msg({
-                  message: plural(remaining, { other: "...and # more." }),
-                }),
-              )}
-            </Text>
-          )}
-        </>
-      )}
-      <Button
-        component={LocalizedLink}
-        href={
-          createUrl({
-            path: "/upload",
-            query: show ? { show: show } : undefined,
-          }).url
+    <>
+      <PageHeader
+        actions={
+          <Button
+            color="ra-blue"
+            component={LocalizedLink}
+            href={
+              createUrl({
+                path: "/upload",
+                query: show ? { show: show } : undefined,
+              }).url
+            }
+            leftSection={<TbUpload />}
+          >
+            {localization.localize(msg({ message: "Upload prerecording" }))}
+          </Button>
         }
-        mt="auto"
-        style={{ flexShrink: 0 }}
+        title={localization.localize(msg({ message: "Prerecordings" }))}
+      />
+      <Panel
+        color="ra-blue"
+        footer={
+          pages !== undefined &&
+          pages > 1 && (
+            <Group justify="center">
+              <Pagination
+                onChange={handlePageChange}
+                total={pages}
+                value={page}
+              />
+            </Group>
+          )
+        }
+        title={
+          count === undefined
+            ? localization.localize(msg({ message: "Upcoming prerecordings" }))
+            : localization.localize(
+                msg({ message: `Upcoming prerecordings · ${count}` }),
+              )
+        }
+        tools={
+          <>
+            <ShowFilter onShowChange={handleShowChange} show={show} />
+            <RangeFilter
+              defaultRange={from && to ? [from, to] : null}
+              onRangeChange={handleRangeChange}
+            />
+          </>
+        }
       >
-        {localization.localize(msg({ message: "Upload" }))}
-      </Button>
-    </Stack>
+        {count === undefined || results === undefined ? (
+          <LoadingWidget color="ra-blue" />
+        ) : count === 0 ? (
+          <EmptyState
+            description={
+              show || from || to
+                ? localization.localize(
+                    msg({ message: "No prerecordings match the filters" }),
+                  )
+                : undefined
+            }
+            title={localization.localize(msg({ message: "No prerecordings" }))}
+          />
+        ) : (
+          <Table>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>
+                  {localization.localize(msg({ message: "Show" }))}
+                </Table.Th>
+                <Table.Th>
+                  {localization.localize(msg({ message: "Date" }))}
+                </Table.Th>
+                <Table.Th>
+                  {localization.localize(msg({ message: "Size" }))}
+                </Table.Th>
+                <Table.Th />
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {results.map((result, index) => (
+                <PrerecordingItem
+                  event={result.event}
+                  key={`${result.event.id}-${result.prerecording.start}`}
+                  onDelete={deleteHandlers?.[index]}
+                  prerecording={result.prerecording}
+                />
+              ))}
+            </Table.Tbody>
+          </Table>
+        )}
+      </Panel>
+    </>
   );
 }

@@ -13,10 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:164
-msgid "{remaining, plural, other {...and # more.}}"
-msgstr "{remaining, plural, other {...i # więcej.}}"
-
 #: src/common/routing/constants.ts:5
 msgid "/"
 msgstr "/"
@@ -25,153 +21,195 @@ msgstr "/"
 msgid "/upload"
 msgstr "/przeslij"
 
-#: src/isomorphic/identity/components/identity-widget/main.tsx:59
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:29
+msgid "Access denied"
+msgstr "Brak dostępu"
+
+#: src/isomorphic/identity/components/identity-widget/main.tsx:53
 msgid "Account"
 msgstr "Konto"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:99
-#: src/client/core/components/upload-prerecording-widget/main.tsx:79
-#: src/client/core/components/upload-prerecording-widget/main.tsx:116
-#: src/client/example/components/example-widget/main.tsx:50
+#: src/isomorphic/identity/components/identity-widget/main.tsx:56
+msgid "All apps"
+msgstr "Wszystkie aplikacje"
+
+#: src/client/core/components/list-prerecordings-widget/components/show-filter/main.tsx:44
+msgid "All shows"
+msgstr "Wszystkie audycje"
+
+#: src/client/core/components/list-prerecordings-widget/components/range-filter/main.tsx:32
+msgid "All upcoming"
+msgstr "Wszystkie nadchodzące"
+
+#: src/client/core/components/list-prerecordings-widget/main.tsx:143
+#: src/client/core/components/upload-prerecording-widget/main.tsx:92
+#: src/client/core/components/upload-prerecording-widget/main.tsx:129
+#: src/client/example/components/example-widget/main.tsx:51
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:24
 msgid "An unexpected error occurred"
 msgstr "Wystąpił nieoczekiwany błąd"
-
-#: src/isomorphic/identity/components/identity-widget/main.tsx:54
-msgid "Apps"
-msgstr "Aplikacje"
-
-#: src/client/core/components/upload-prerecording-widget/main.tsx:162
-msgid "Back"
-msgstr "Cofnij"
 
 #: src/app/(root)/layout.tsx:39
 msgid "Broadcast prerecordings app 🛋️"
 msgstr "Broadcast prerecordings app 🛋️"
 
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:85
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: src/client/core/components/list-prerecordings-widget/main.tsx:241
+msgid "Date"
+msgstr "Termin"
+
+#: src/client/core/components/list-prerecordings-widget/components/prerecording-item/main.tsx:44
+msgid "Delete"
+msgstr "Usuń"
+
+#: src/client/core/components/list-prerecordings-widget/components/prerecording-item/main.tsx:43
+msgid "Download"
+msgstr "Pobierz"
+
 #: src/client/example/components/example-widget/components/example-form/main.tsx:34
 msgid "Enter some value"
 msgstr "Wprowadź jakąś wartość"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:40
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:22
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:17
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:20
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:23
 msgid "Error"
 msgstr "Błąd"
 
 #: src/app/(root)/error.tsx:11
-msgid "Error • jasmine"
-msgstr "Błąd • jasmine"
+msgid "Error • Prerecordings"
+msgstr "Błąd • Nagrania"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:97
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:18
+msgid "Error 403"
+msgstr "Błąd 403"
+
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:19
+msgid "Error 404"
+msgstr "Błąd 404"
+
+#: src/client/example/components/example-widget/main.tsx:71
+msgid "Example"
+msgstr "Przykład"
+
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:124
 msgid "File"
 msgstr "Plik"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:52
+#: src/client/core/components/upload-prerecording-widget/main.tsx:65
 msgid "File is required"
 msgstr "Plik jest wymagany"
 
-#: src/client/core/components/list-prerecordings-widget/components/range-filter/main.tsx:60
-msgid "Filter by date range"
-msgstr "Filtruj według zakresu dat"
-
 #: src/app/(root)/forbidden.tsx:10
-msgid "Forbidden • jasmine"
-msgstr "Brak dostępu • jasmine"
+msgid "Forbidden • Prerecordings"
+msgstr "Brak dostępu • Nagrania"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:51
-msgid "Info"
-msgstr "Informacja"
+#: src/client/example/components/example-widget/main.tsx:73
+msgid "Form"
+msgstr "Formularz"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:85
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:35
+msgid "Home page"
+msgstr "Strona główna"
+
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:114
 msgid "Instance"
 msgstr "Termin transmisji"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:58
+#: src/client/core/components/upload-prerecording-widget/main.tsx:71
 msgid "Instance is required"
 msgstr "Termin transmisji jest wymagany"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:75
+#: src/client/core/components/upload-prerecording-widget/main.tsx:88
 msgid "Invalid file"
 msgstr "Nieprawidłowy plik"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:51
-#: src/client/core/components/upload-prerecording-widget/main.tsx:56
-#: src/client/core/components/upload-prerecording-widget/main.tsx:74
-#: src/client/core/components/upload-prerecording-widget/main.tsx:135
-#: src/client/example/components/example-widget/main.tsx:39
-#: src/client/example/components/example-widget/main.tsx:60
+#: src/client/core/components/upload-prerecording-widget/main.tsx:64
+#: src/client/core/components/upload-prerecording-widget/main.tsx:69
+#: src/client/core/components/upload-prerecording-widget/main.tsx:87
+#: src/client/core/components/upload-prerecording-widget/main.tsx:148
+#: src/client/example/components/example-widget/main.tsx:40
+#: src/client/example/components/example-widget/main.tsx:61
 msgid "Invalid input"
 msgstr "Nieprawidłowe dane wejściowe"
 
-#: src/app/(root)/layout.tsx:45
-msgid "jasmine"
-msgstr "jasmine"
-
-#: src/isomorphic/identity/components/identity-widget/main.tsx:65
+#: src/isomorphic/identity/components/identity-widget/main.tsx:60
 msgid "Logout"
 msgstr "Wyloguj się"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:147
+#: src/client/core/components/list-prerecordings-widget/main.tsx:231
 msgid "No prerecordings"
 msgstr "Brak nagrań"
 
-#: src/client/core/components/list-prerecordings-widget/components/show-filter/main.tsx:45
+#: src/client/core/components/list-prerecordings-widget/main.tsx:227
+msgid "No prerecordings match the filters"
+msgstr "Żadne nagrania nie pasują do filtrów"
+
+#: src/client/core/components/list-prerecordings-widget/components/show-filter/main.tsx:42
 #: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/components/show-filter/main.tsx:42
 msgid "No shows"
 msgstr "Brak audycji"
 
 #: src/app/(root)/not-found.tsx:15
-msgid "Not Found • jasmine"
-msgstr "Nie znaleziono • jasmine"
+msgid "Not Found • Prerecordings"
+msgstr "Nie znaleziono • Nagrania"
 
-#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:15
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:30
 msgid "Page not found"
 msgstr "Nie znaleziono strony"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:93
+#: src/client/core/components/list-prerecordings-widget/main.tsx:137
 msgid "Prerecording already deleted"
 msgstr "Nagranie jest już usunięte"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:105
+#: src/client/core/components/list-prerecordings-widget/main.tsx:149
 msgid "Prerecording deleted"
 msgstr "Usunięto nagranie"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:103
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:94
+msgid "Prerecording to broadcast"
+msgstr "Nagranie do emisji"
+
+#: src/client/core/components/upload-prerecording-widget/main.tsx:116
 msgid "Prerecording uploaded"
 msgstr "Przesłano nagranie"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:135
+#: src/app/(root)/(main)/(home)/page.tsx:21
+#: src/app/(root)/layout.tsx:45
+#: src/client/core/components/list-prerecordings-widget/main.tsx:187
 msgid "Prerecordings"
 msgstr "Nagrania"
 
-#: src/app/(root)/(main)/(home)/page.tsx:46
-msgid "Prerecordings • {showTitle} • jasmine"
-msgstr "Nagrania • {showTitle} • jasmine"
-
-#: src/app/(root)/(main)/(home)/page.tsx:25
-msgid "Prerecordings • jasmine"
-msgstr "Nagrania • jasmine"
-
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:25
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:32
 msgid "Retry"
 msgstr "Spróbuj ponownie"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:86
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:116
 msgid "Select instance"
 msgstr "Wybierz termin transmisji"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:99
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:126
 msgid "Select prerecording file"
 msgstr "Wybierz plik nagrania"
 
-#: src/client/core/components/list-prerecordings-widget/components/show-filter/main.tsx:47
 #: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/components/show-filter/main.tsx:44
 msgid "Select show"
 msgstr "Wybierz audycję"
 
+#: src/client/core/components/list-prerecordings-widget/main.tsx:238
 #: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/components/show-filter/main.tsx:41
 msgid "Show"
 msgstr "Audycja"
 
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:16
+#: src/client/core/components/list-prerecordings-widget/main.tsx:244
+msgid "Size"
+msgstr "Rozmiar"
+
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:27
 msgid "Something went wrong"
 msgstr "Coś poszło nie tak"
 
@@ -179,36 +217,36 @@ msgstr "Coś poszło nie tak"
 msgid "Submit"
 msgstr "Wyślij"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:62
-msgid "Success"
-msgstr "Sukces"
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:27
+msgid "This page doesn't exist"
+msgstr "Ta strona nie istnieje"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:183
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:111
+#: src/client/core/components/list-prerecordings-widget/main.tsx:205
+msgid "Upcoming prerecordings"
+msgstr "Nagrania do emisji"
+
+#: src/client/core/components/list-prerecordings-widget/main.tsx:207
+msgid "Upcoming prerecordings · {count}"
+msgstr "Nagrania do emisji · {count}"
+
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:88
 msgid "Upload"
 msgstr "Prześlij"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:141
+#: src/client/core/components/list-prerecordings-widget/main.tsx:184
+#: src/client/core/components/upload-prerecording-widget/main.tsx:154
 msgid "Upload prerecording"
 msgstr "Prześlij nagranie"
 
-#: src/app/(root)/(main)/upload/page.tsx:47
-msgid "Upload prerecording • {showTitle} • jasmine"
-msgstr "Prześlij nagranie • {showTitle} • jasmine"
-
-#: src/app/(root)/(main)/upload/page.tsx:26
-msgid "Upload prerecording • jasmine"
-msgstr "Prześlij nagranie • jasmine"
-
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:73
-msgid "Warning"
-msgstr "Ostrzeżenie"
+#: src/app/(root)/(main)/upload/page.tsx:21
+msgid "Upload prerecording • Prerecordings"
+msgstr "Prześlij nagranie • Nagrania"
 
 #: src/server/orpc/vars/procedures/vars/example/vars/validate/main.ts:29
 msgid "Why did the chicken cross the road? To get to the other side."
 msgstr "Dlaczego kura przeszła przez ulicę? Żeby dostać się na drugą stronę."
 
-#: src/isomorphic/access/components/forbidden-widget/main.tsx:16
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:26
 msgid "You are not allowed to access this page"
 msgstr "Nie masz dostępu do tej strony"
 

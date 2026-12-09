@@ -42,7 +42,7 @@ async function getDescription({}: LayoutMetadataUtilityInput<
 async function getTitle({}: LayoutMetadataUtilityInput<
   typeof Schemas.Path
 > = {}) {
-  return msg({ message: "jasmine" });
+  return msg({ message: "Prerecordings" });
 }
 
 async function getColorScheme({}: LayoutViewportUtilityInput<

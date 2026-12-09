@@ -1,5 +1,4 @@
 import { msg } from "@lingui/core/macro";
-import { forbidden } from "next/navigation";
 import { connection } from "next/server";
 
 import type {
@@ -9,42 +8,17 @@ import type {
 } from "../../../types";
 import type { Keys } from "./types";
 
-import { isOrpcDefinedError } from "../../../../common/orpc/lib/is-orpc-defined-error";
 import { Metadata } from "../../../../isomorphic/metadata/components/metadata";
 import { Authenticated } from "../../../../server/access/components/authenticated";
 import { createMetadata } from "../../../../server/metadata/lib/create-metadata";
-import { orpcServerSideQueryClient } from "../../../../server/orpc/vars/clients";
-import { getQueryClient } from "../../../../server/query/lib/get-query-client";
-import { localizedRedirect } from "../../../../server/routing/lib/localized-redirect";
 import { UploadPageView } from "./page.view";
 import { Schemas } from "./schemas";
 
-async function getTitle({
-  queryParameters,
-}: PageMetadataUtilityInput<typeof Schemas.Path, typeof Schemas.Query>) {
-  if (!queryParameters.show)
-    return msg({ message: `Upload prerecording • jasmine` });
-
-  const { queryClient } = getQueryClient();
-
-  const show = await (async (id: string) => {
-    try {
-      return await queryClient.fetchQuery(
-        orpcServerSideQueryClient.core.shows.get.queryOptions({
-          input: { id: id },
-        }),
-      );
-    } catch (error) {
-      if (isOrpcDefinedError(error) && error.code === "FORBIDDEN") forbidden();
-      if (isOrpcDefinedError(error) && error.code === "NOT_FOUND")
-        return await localizedRedirect({ href: "/upload" });
-      throw error;
-    }
-  })(queryParameters.show);
-
-  const showTitle = show.title;
-
-  return msg({ message: `Upload prerecording • ${showTitle} • jasmine` });
+async function getTitle({}: PageMetadataUtilityInput<
+  typeof Schemas.Path,
+  typeof Schemas.Query
+>) {
+  return msg({ message: "Upload prerecording • Prerecordings" });
 }
 
 export async function generateMetadata({

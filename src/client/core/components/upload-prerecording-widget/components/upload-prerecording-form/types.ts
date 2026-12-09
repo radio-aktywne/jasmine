@@ -1,3 +1,4 @@
+import type { Dayjs } from "dayjs";
 import type { HasRequiredKeys } from "type-fest";
 import type * as z from "zod";
 
@@ -25,6 +26,8 @@ export type UploadPrerecordingFormInitialValues = UseFormInitialValues<
 export type UploadPrerecordingFormErrorInput = UseFormErrorInput<
   z.output<UploadPrerecordingFormInputSchema>
 >;
+
+export type UploadPrerecordingFormOnCancel = () => void;
 
 export type UploadPrerecordingFormOnError = UseFormOnError<
   z.output<UploadPrerecordingFormInputSchema>
@@ -60,11 +63,15 @@ export type UploadPrerecordingFormOnSubmit = UseFormOnSubmit<
 
 export type UploadPrerecordingFormShow = null | string;
 
+export type UploadPrerecordingFormNow = Dayjs;
+
 export type UploadPrerecordingFormInput = (HasRequiredKeys<
   z.output<UploadPrerecordingFormInputSchema>
 > extends true
   ? { initialValues: UploadPrerecordingFormInitialValues }
   : { initialValues?: UploadPrerecordingFormInitialValues }) & {
+  now: UploadPrerecordingFormNow;
+  onCancel?: UploadPrerecordingFormOnCancel;
   onError?: UploadPrerecordingFormOnError;
   onShowChange?: UploadPrerecordingFormOnShowChange;
   onSubmit: UploadPrerecordingFormOnSubmit;
