@@ -8,7 +8,7 @@ import { Metadata } from "../../isomorphic/metadata/components/metadata";
 import { RootErrorView } from "./error.view";
 
 function getTitle({}: ErrorMetadataUtilityInput = {}) {
-  return msg({ message: "Error • jasmine" });
+  return msg({ message: "Error • Prerecordings" });
 }
 
 export default function RootError({ reset }: ErrorInput) {

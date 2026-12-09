@@ -1,10 +1,12 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { forbidden } from "next/navigation";
 
 import type { PageViewInput } from "../../../types";
 import type { Schemas } from "./schemas";
 
 import { UploadPrerecordingWidget } from "../../../../client/core/components/upload-prerecording-widget";
 import { LoadingWidget } from "../../../../common/core/components/generic/loading-widget";
+import { Page } from "../../../../common/core/components/generic/page";
 import { isOrpcDefinedError } from "../../../../common/orpc/lib/is-orpc-defined-error";
 import { Hydrated } from "../../../../isomorphic/generic/components/hydrated";
 import { orpcServerSideQueryClient } from "../../../../server/orpc/vars/clients";
@@ -25,6 +27,8 @@ export async function UploadPageView({
           }),
         );
       } catch (error) {
+        if (isOrpcDefinedError(error) && error.code === "FORBIDDEN")
+          forbidden();
         if (isOrpcDefinedError(error) && error.code === "NOT_FOUND")
           return await localizedRedirect({ href: "/upload" });
         throw error;
@@ -39,8 +43,10 @@ export async function UploadPageView({
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <Hydrated fallback={<LoadingWidget />}>
-        <UploadPrerecordingWidget show={queryParameters.show} />
+      <Hydrated fallback={<LoadingWidget color="ra-blue" />}>
+        <Page>
+          <UploadPrerecordingWidget show={queryParameters.show} />
+        </Page>
       </Hydrated>
     </HydrationBoundary>
   );

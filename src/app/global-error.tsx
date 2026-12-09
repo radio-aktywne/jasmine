@@ -10,7 +10,7 @@ function getDescription({}: ErrorMetadataUtilityInput = {}) {
 }
 
 function getTitle({}: ErrorMetadataUtilityInput = {}) {
-  return "Error • jasmine";
+  return "Error • Prerecordings";
 }
 
 export default function GlobalError({ reset }: ErrorInput) {

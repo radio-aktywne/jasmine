@@ -1,16 +1,17 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { Button, Stack, Title } from "@mantine/core";
+import { PageHeader } from "@radio-aktywne/ui";
 import { matchQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useState } from "react";
+import { Suspense, useCallback, useState } from "react";
 
 import type { UploadPrerecordingWidgetInput } from "./types";
 
+import { LoadingWidget } from "../../../../common/core/components/generic/loading-widget";
+import { dayjs } from "../../../../common/dates/vars/dayjs";
 import { createUrl } from "../../../../common/generic/lib/create-url";
 import { useLocalization } from "../../../../isomorphic/localization/hooks/use-localization";
 import { useNotifications } from "../../../../isomorphic/notifications/hooks/use-notifications";
-import { LocalizedLink } from "../../../../isomorphic/routing/components/localized-link";
 import { useLocalizedRouter } from "../../../../isomorphic/routing/hooks/use-localized-router";
 import { orpcClientSideQueryClient } from "../../../orpc/vars/clients";
 import {
@@ -29,6 +30,8 @@ export function UploadPrerecordingWidget({
   const { localization } = useLocalization();
   const { notifications } = useNotifications();
 
+  const [now] = useState(() => dayjs().locale(localization.locale).local());
+
   const handleShowChange = useCallback(
     (value: null | string) => {
       router.push(
@@ -40,6 +43,15 @@ export function UploadPrerecordingWidget({
     },
     [router],
   );
+
+  const handleCancel = useCallback(() => {
+    router.push(
+      createUrl({
+        path: "/",
+        query: show ? { show: show } : undefined,
+      }).url,
+    );
+  }, [router, show]);
 
   const handleUpload = useCallback(
     async ({ values }: UploadPrerecordingFormSubmitInput) => {
@@ -136,31 +148,20 @@ export function UploadPrerecordingWidget({
   }, [notifications.error]);
 
   return (
-    <Stack gap="xl" h="100%" w="100%">
-      <Title ta="center">
-        {localization.localize(msg({ message: "Upload prerecording" }))}
-      </Title>
-      <UploadPrerecordingForm
-        onError={handleError}
-        onShowChange={handleShowChange}
-        onSubmit={handleUpload}
-        show={show}
+    <>
+      <PageHeader
+        title={localization.localize(msg({ message: "Upload prerecording" }))}
       />
-      <Button
-        color="gray"
-        component={LocalizedLink}
-        disabled={uploading}
-        href={
-          createUrl({
-            path: "/",
-            query: show ? { show: show } : undefined,
-          }).url
-        }
-        style={{ flexShrink: 0 }}
-        variant="default"
-      >
-        {localization.localize(msg({ message: "Back" }))}
-      </Button>
-    </Stack>
+      <Suspense fallback={<LoadingWidget color="ra-blue" />}>
+        <UploadPrerecordingForm
+          now={now}
+          onCancel={handleCancel}
+          onError={handleError}
+          onShowChange={handleShowChange}
+          onSubmit={handleUpload}
+          show={show}
+        />
+      </Suspense>
+    </>
   );
 }
