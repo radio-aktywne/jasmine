@@ -41,9 +41,9 @@ msgstr "Wszystkie audycje"
 msgid "All upcoming"
 msgstr "Wszystkie nadchodzące"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:143
-#: src/client/core/components/upload-prerecording-widget/main.tsx:92
-#: src/client/core/components/upload-prerecording-widget/main.tsx:129
+#: src/client/core/components/list-prerecordings-widget/main.tsx:142
+#: src/client/core/components/upload-prerecording-widget/main.tsx:91
+#: src/client/core/components/upload-prerecording-widget/main.tsx:128
 #: src/client/example/components/example-widget/main.tsx:51
 #: src/isomorphic/core/components/generic/error-widget/main.tsx:24
 msgid "An unexpected error occurred"
@@ -53,11 +53,11 @@ msgstr "Wystąpił nieoczekiwany błąd"
 msgid "Broadcast prerecordings app 🛋️"
 msgstr "Broadcast prerecordings app 🛋️"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:85
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:84
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:241
+#: src/client/core/components/list-prerecordings-widget/main.tsx:240
 msgid "Date"
 msgstr "Termin"
 
@@ -96,11 +96,11 @@ msgstr "Błąd 404"
 msgid "Example"
 msgstr "Przykład"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:124
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:123
 msgid "File"
 msgstr "Plik"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:65
+#: src/client/core/components/upload-prerecording-widget/main.tsx:64
 msgid "File is required"
 msgstr "Plik jest wymagany"
 
@@ -116,22 +116,22 @@ msgstr "Formularz"
 msgid "Home page"
 msgstr "Strona główna"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:114
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:113
 msgid "Instance"
 msgstr "Termin transmisji"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:71
+#: src/client/core/components/upload-prerecording-widget/main.tsx:70
 msgid "Instance is required"
 msgstr "Termin transmisji jest wymagany"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:88
+#: src/client/core/components/upload-prerecording-widget/main.tsx:87
 msgid "Invalid file"
 msgstr "Nieprawidłowy plik"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:64
-#: src/client/core/components/upload-prerecording-widget/main.tsx:69
-#: src/client/core/components/upload-prerecording-widget/main.tsx:87
-#: src/client/core/components/upload-prerecording-widget/main.tsx:148
+#: src/client/core/components/upload-prerecording-widget/main.tsx:63
+#: src/client/core/components/upload-prerecording-widget/main.tsx:68
+#: src/client/core/components/upload-prerecording-widget/main.tsx:86
+#: src/client/core/components/upload-prerecording-widget/main.tsx:147
 #: src/client/example/components/example-widget/main.tsx:40
 #: src/client/example/components/example-widget/main.tsx:61
 msgid "Invalid input"
@@ -141,11 +141,11 @@ msgstr "Nieprawidłowe dane wejściowe"
 msgid "Logout"
 msgstr "Wyloguj się"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:231
+#: src/client/core/components/list-prerecordings-widget/main.tsx:230
 msgid "No prerecordings"
 msgstr "Brak nagrań"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:227
+#: src/client/core/components/list-prerecordings-widget/main.tsx:226
 msgid "No prerecordings match the filters"
 msgstr "Żadne nagrania nie pasują do filtrów"
 
@@ -162,25 +162,25 @@ msgstr "Nie znaleziono • Nagrania"
 msgid "Page not found"
 msgstr "Nie znaleziono strony"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:137
+#: src/client/core/components/list-prerecordings-widget/main.tsx:136
 msgid "Prerecording already deleted"
 msgstr "Nagranie jest już usunięte"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:149
+#: src/client/core/components/list-prerecordings-widget/main.tsx:148
 msgid "Prerecording deleted"
 msgstr "Usunięto nagranie"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:94
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:93
 msgid "Prerecording to broadcast"
 msgstr "Nagranie do emisji"
 
-#: src/client/core/components/upload-prerecording-widget/main.tsx:116
+#: src/client/core/components/upload-prerecording-widget/main.tsx:115
 msgid "Prerecording uploaded"
 msgstr "Przesłano nagranie"
 
 #: src/app/(root)/(main)/(home)/page.tsx:21
 #: src/app/(root)/layout.tsx:45
-#: src/client/core/components/list-prerecordings-widget/main.tsx:187
+#: src/client/core/components/list-prerecordings-widget/main.tsx:186
 msgid "Prerecordings"
 msgstr "Nagrania"
 
@@ -188,11 +188,11 @@ msgstr "Nagrania"
 msgid "Retry"
 msgstr "Spróbuj ponownie"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:116
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:115
 msgid "Select instance"
 msgstr "Wybierz termin transmisji"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:126
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:125
 msgid "Select prerecording file"
 msgstr "Wybierz plik nagrania"
 
@@ -200,12 +200,12 @@ msgstr "Wybierz plik nagrania"
 msgid "Select show"
 msgstr "Wybierz audycję"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:238
+#: src/client/core/components/list-prerecordings-widget/main.tsx:237
 #: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/components/show-filter/main.tsx:41
 msgid "Show"
 msgstr "Audycja"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:244
+#: src/client/core/components/list-prerecordings-widget/main.tsx:243
 msgid "Size"
 msgstr "Rozmiar"
 
@@ -221,20 +221,20 @@ msgstr "Wyślij"
 msgid "This page doesn't exist"
 msgstr "Ta strona nie istnieje"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:205
+#: src/client/core/components/list-prerecordings-widget/main.tsx:204
 msgid "Upcoming prerecordings"
 msgstr "Nagrania do emisji"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:207
+#: src/client/core/components/list-prerecordings-widget/main.tsx:206
 msgid "Upcoming prerecordings · {count}"
 msgstr "Nagrania do emisji · {count}"
 
-#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:88
+#: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/main.tsx:87
 msgid "Upload"
 msgstr "Prześlij"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:184
-#: src/client/core/components/upload-prerecording-widget/main.tsx:154
+#: src/client/core/components/list-prerecordings-widget/main.tsx:183
+#: src/client/core/components/upload-prerecording-widget/main.tsx:153
 msgid "Upload prerecording"
 msgstr "Prześlij nagranie"
 
