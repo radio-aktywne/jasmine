@@ -41,7 +41,7 @@ msgstr "All shows"
 msgid "All upcoming"
 msgstr "All upcoming"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:142
+#: src/client/core/components/list-prerecordings-widget/main.tsx:145
 #: src/client/core/components/upload-prerecording-widget/main.tsx:91
 #: src/client/core/components/upload-prerecording-widget/main.tsx:128
 #: src/client/example/components/example-widget/main.tsx:51
@@ -49,7 +49,7 @@ msgstr "All upcoming"
 msgid "An unexpected error occurred"
 msgstr "An unexpected error occurred"
 
-#: src/app/(root)/layout.tsx:39
+#: src/app/(root)/layout.tsx:38
 msgid "Broadcast prerecordings app 🛋️"
 msgstr "Broadcast prerecordings app 🛋️"
 
@@ -57,7 +57,7 @@ msgstr "Broadcast prerecordings app 🛋️"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:240
+#: src/client/core/components/list-prerecordings-widget/main.tsx:243
 msgid "Date"
 msgstr "Date"
 
@@ -141,11 +141,11 @@ msgstr "Invalid input"
 msgid "Logout"
 msgstr "Logout"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:230
+#: src/client/core/components/list-prerecordings-widget/main.tsx:233
 msgid "No prerecordings"
 msgstr "No prerecordings"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:226
+#: src/client/core/components/list-prerecordings-widget/main.tsx:229
 msgid "No prerecordings match the filters"
 msgstr "No prerecordings match the filters"
 
@@ -162,11 +162,11 @@ msgstr "Not Found • Prerecordings"
 msgid "Page not found"
 msgstr "Page not found"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:136
+#: src/client/core/components/list-prerecordings-widget/main.tsx:139
 msgid "Prerecording already deleted"
 msgstr "Prerecording already deleted"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:148
+#: src/client/core/components/list-prerecordings-widget/main.tsx:151
 msgid "Prerecording deleted"
 msgstr "Prerecording deleted"
 
@@ -178,9 +178,9 @@ msgstr "Prerecording to broadcast"
 msgid "Prerecording uploaded"
 msgstr "Prerecording uploaded"
 
-#: src/app/(root)/(main)/(home)/page.tsx:21
-#: src/app/(root)/layout.tsx:45
-#: src/client/core/components/list-prerecordings-widget/main.tsx:186
+#: src/app/(root)/(main)/(home)/page.tsx:20
+#: src/app/(root)/layout.tsx:44
+#: src/client/core/components/list-prerecordings-widget/main.tsx:189
 msgid "Prerecordings"
 msgstr "Prerecordings"
 
@@ -200,12 +200,12 @@ msgstr "Select prerecording file"
 msgid "Select show"
 msgstr "Select show"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:237
+#: src/client/core/components/list-prerecordings-widget/main.tsx:240
 #: src/client/core/components/upload-prerecording-widget/components/upload-prerecording-form/components/show-filter/main.tsx:41
 msgid "Show"
 msgstr "Show"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:243
+#: src/client/core/components/list-prerecordings-widget/main.tsx:246
 msgid "Size"
 msgstr "Size"
 
@@ -221,11 +221,11 @@ msgstr "Submit"
 msgid "This page doesn't exist"
 msgstr "This page doesn't exist"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:204
+#: src/client/core/components/list-prerecordings-widget/main.tsx:207
 msgid "Upcoming prerecordings"
 msgstr "Upcoming prerecordings"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:206
+#: src/client/core/components/list-prerecordings-widget/main.tsx:209
 msgid "Upcoming prerecordings · {count}"
 msgstr "Upcoming prerecordings · {count}"
 
@@ -233,12 +233,12 @@ msgstr "Upcoming prerecordings · {count}"
 msgid "Upload"
 msgstr "Upload"
 
-#: src/client/core/components/list-prerecordings-widget/main.tsx:183
+#: src/client/core/components/list-prerecordings-widget/main.tsx:186
 #: src/client/core/components/upload-prerecording-widget/main.tsx:153
 msgid "Upload prerecording"
 msgstr "Upload prerecording"
 
-#: src/app/(root)/(main)/upload/page.tsx:21
+#: src/app/(root)/(main)/upload/page.tsx:20
 msgid "Upload prerecording • Prerecordings"
 msgstr "Upload prerecording • Prerecordings"
 
